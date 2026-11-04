@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrysanthemums | Fashion Your Way</title>
+
+    <!-- Fonts: Big Shoulders Display (headlines) + Newsreader (text). Georgia / Arial Narrow are used if offline. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="fashion.css">
+    <link rel="stylesheet" href="home-plus.css">
+</head>
+<body>
+
+    <div class="hp-progress" aria-hidden="true"><span></span></div>
+
+    <header class="navbar">
+        <h3 class="brand">Chrysanthemums</h3>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home Page</a></li>
+                <li><a href="/fashion/Products.html">Products</a></li>
+                <li><a href="#about">About Page</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons">
+            <button type="button">Sign Up</button>
+            <button type="button">Log In</button>
+        </div>
+    </header>
+
+    <main id="home">
+
+        <section class="carousel" aria-roledescription="carousel" aria-label="Featured looks">
+            <div class="carousel-viewport">
+                <div class="carousel-track">
+                    <figure class="carousel-slide">
+                        <img src="images/pexels-giovanna-kamimura-399616174-33367716.jpg" alt="Fashion editorial hero image">
+                        <figcaption>Fashion Your Way</figcaption>
+                    </figure>
+                    <figure class="carousel-slide">
+                        <img src="images/pexels-cottonbro-10617828.jpg" alt="Two women in pink and sage blazers against a plain gray wall">
+                        <figcaption>Pink &amp; Sage</figcaption>
+                    </figure>
+                    <figure class="carousel-slide">
+                        <img src="images/pexels-cottonbro-10619460.jpg" alt="Two women in an orange suit and a striped top standing in a garden">
+                        <figcaption>Citrus &amp; Stripes</figcaption>
+                    </figure>
+                    <figure class="carousel-slide">
+                        <img src="images/pexels-cottonbro-7871183.jpg" alt="Two women in an orange suit and a striped top standing in a garden">
+                        <figcaption>Citrus &amp; Stripes</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="carousel-dots" role="tablist" aria-label="Choose slide"></div>
+        </section>
+
+        <!-- ===== Intro + gallery ===== -->
+        <div class="hp-band">
+            <section class="intro hp-intro">
+                <h1 aria-label="Fashion your way">
+                    <span style="--i:0">Fashion</span>
+                    <span style="--i:1">your</span>
+                    <span style="--i:2">way</span>
+                </h1>
+                <div class="hp-intro-copy">
+                    <p>
+                        Fashion is a form of self-expression that blends clothing, color, texture, and silhouette into a
+                        visual language everyone can speak. It moves with the times, drawing on culture, art, music, and
+                        personal identity to shape how we present ourselves to the world. From tailored blazers in bold
+                        hues to flowing patterns and statement accessories, fashion lets people experiment, make a
+                        statement, or simply feel at ease in their own skin. Trends come and go, but the heart of fashion
+                        lies in creativity and confidence: the freedom to mix proportions, play with contrast, and turn
+                        everyday outfits into something personal and memorable.
+                    </p>
+                    <p class="hp-words-label">Tap a word to see what it means in fashion:</p>
+                    <div class="hp-words">
+                        <button type="button" data-gloss="silhouette">silhouette</button>
+                        <button type="button" data-gloss="colour-blocking">colour blocking</button>
+                        <button type="button" data-gloss="texture">texture</button>
+                        <button type="button" data-gloss="tailoring">tailoring</button>
+                        <button type="button" data-gloss="layering">layering</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gallery" id="products" aria-label="Featured looks">
+                <a class="gallery-item" href="#home">
+                    <img src="images/pexels-lapushkina-11970052.jpg" alt="Fashion editorial hero image">
+                    <span>Fashion Your Way</span>
+                </a>
+                <a class="gallery-item" href="#moods" data-goto-mood="soft">
+                    <img src="images/pexels-gabby-k-7691041.jpg" alt="Two women in pink and sage blazers">
+                    <span>Pink &amp; Sage</span>
+                </a>
+                <a class="gallery-item" href="#moods" data-goto-mood="citrus">
+                    <img src="images/pexels-rulomx-11588270.jpg" alt="Two women in an orange suit and striped top">
+                    <span>Citrus &amp; Stripes</span>
+                </a>
+            </section>
+        </div>
+
+        <!-- ===== Style moods: the page takes on the colours of the chosen mood ===== -->
+        <section class="hp-band hp-moods" id="moods" aria-labelledby="moods-title">
+            <h2 id="moods-title">Pick a mood</h2>
+            <p class="hp-lede">Each mood comes with a palette, key pieces and a styling note. The whole section changes colour to match the one you choose.</p>
+
+            <div class="hp-mood-grid">
+                <div class="hp-mood-names" role="tablist" aria-label="Style moods" aria-orientation="vertical"></div>
+
+                <figure class="hp-mood-photo">
+                    <img id="mood-img" src="images/pexels-cottonbro-10617828.jpg" alt="Two women in pink and sage blazers against a plain gray wall">
+                    <figcaption id="mood-caption">Pink &amp; sage</figcaption>
+                </figure>
+
+                <div class="hp-mood-body" id="mood-panel" role="tabpanel" aria-live="polite">
+                    <p class="hp-mood-desc" id="mood-desc"></p>
+
+                    <h3>Palette to try</h3>
+                    <div class="hp-swatches" id="mood-swatches"></div>
+
+                    <h3>Key pieces</h3>
+                    <ul class="hp-pieces" id="mood-pieces"></ul>
+
+                    <h3>Styling note</h3>
+                    <p class="hp-mood-tip" id="mood-tip"></p>
+
+                    <button type="button" class="hp-btn" id="mood-to-lab">Try this palette in the outfit lab</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="hp-band">
+            <section class="feature" id="back-to-back">
+                <img src="images/pexels-leoacevedo-3261143.jpg"
+                     alt="A man and a woman posing back to back against a dark studio backdrop">
+                <div class="feature-text">
+                    <h2>Back to Back</h2>
+                    <p>
+                        A moody studio portrait of a man and a woman standing back to back against a dark charcoal
+                        backdrop. The soft, low-key lighting and strong diagonal poses give the shot a dramatic,
+                        editorial feel.
+                    </p>
+                    <p>
+                        On the left, a young man with a high-top fade wears an olive-gray button-up shirt over dark,
+                        ripped, cuffed jeans and brown suede Chelsea boots. His arms are crossed low in front of him,
+                        and he looks straight at the camera.
+                    </p>
+                    <p>
+                        On the right, a woman with a voluminous auburn natural afro wears a cream button-up shirt tucked
+                        into high-waisted brown checkered trousers with a wide black belt. She adds gold hoop earrings
+                        and nude patent pumps, leaning back into him with one knee raised and a hand on her thigh.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== Colour lab ===== -->
+        <section class="hp-band hp-band--indigo hp-lab" id="outfit-lab" aria-labelledby="lab-title">
+            <h2 id="lab-title">Outfit lab</h2>
+            <p class="hp-lede">Build an outfit piece by piece, then try colours on it. The palette shows which colours sit well together, and the drawing shows how they look worn.</p>
+
+            <div class="hp-lab-grid">
+                <div class="hp-lab-controls">
+                    <h3>Base colour</h3>
+                    <div class="hp-lab-presets" id="lab-presets" role="group" aria-label="Base colour presets"></div>
+                    <label class="hp-lab-custom">
+                        <input type="color" id="lab-color" value="#e85d8a" aria-label="Pick your own colour">
+                        <span>Pick your own</span>
+                    </label>
+
+                    <h3>Pairing</h3>
+                    <div class="hp-lab-modes" id="lab-modes" role="group" aria-label="Pairing type">
+                        <button type="button" data-mode="complementary" aria-pressed="true">Opposite</button>
+                        <button type="button" data-mode="analogous" aria-pressed="false">Neighbours</button>
+                        <button type="button" data-mode="triadic" aria-pressed="false">Three-way</button>
+                        <button type="button" data-mode="mono" aria-pressed="false">One colour</button>
+                    </div>
+                    <p class="hp-lab-tip" id="lab-tip"></p>
+
+                    <h3>Build the outfit</h3>
+                    <div class="hp-lab-build" id="lab-build"></div>
+
+                    <div class="hp-lab-actions">
+                        <button type="button" class="hp-btn" id="lab-shuffle">Surprise me</button>
+                        <button type="button" class="hp-btn hp-btn--ghost" id="lab-apply">Use as site colour</button>
+                        <button type="button" class="hp-btn hp-btn--ghost" id="lab-reset">Reset site colour</button>
+                    </div>
+                </div>
+
+                <div class="hp-lab-stage">
+                    <svg class="hp-lab-look" id="lab-svg" viewBox="0 -14 220 344" role="img" aria-label="Outfit drawing"></svg>
+                    <ul class="hp-lab-palette" id="lab-palette"></ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="hp-band">
+            <section class="feature reverse" id="earth-tones">
+                <img src="images/pexels-polina-kovaleva-5886031.jpg"
+                     alt="Two women leaning into each other against a caramel-tan backdrop">
+                <div class="feature-text">
+                    <h2>Earth Tones</h2>
+                    <p>
+                        A warm studio portrait of two women leaning into each other against a caramel-tan backdrop, both
+                        looking straight into the lens. The soft, earthy palette and relaxed poses make it feel playful
+                        and intimate.
+                    </p>
+                    <p>
+                        On the left, a woman with voluminous dark curly hair wears a dusty rose corduroy button-up dress
+                        and silver hoop earrings. Her hand rests confidently on her hip.
+                    </p>
+                    <p>
+                        On the right, a woman with a short wavy brown bob and a nose ring wears a loose white shirt with
+                        blue-gray and rust stripes, paired with high-waisted white trousers and a matching belt. Her arm
+                        is draped over the other woman's shoulder.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== Decades: a tape measure with hang-tags ===== -->
+        <section class="hp-band hp-band--chalk2 hp-eras" id="decades" aria-labelledby="eras-title">
+            <div class="hp-eras-head">
+                <div>
+                    <h2 id="eras-title">Fashion, decade by decade</h2>
+                    <p class="hp-lede">Drag the tape, scroll, or use the buttons to move through the decades.</p>
+                </div>
+                <div class="hp-eras-btns">
+                    <button type="button" class="hp-btn hp-btn--ghost" id="eras-prev">Earlier</button>
+                    <button type="button" class="hp-btn hp-btn--ghost" id="eras-next">Later</button>
+                </div>
+            </div>
+
+            <div class="hp-eras-track" id="eras-track" tabindex="0" role="region" aria-label="Fashion decades, scrollable">
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">1920s</p>
+                    <h3>The drop waist</h3>
+                    <p>Hemlines rose and waists dropped. Straight, beaded dresses replaced the corset, and clothes finally let people move and dance.</p>
+                </article>
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">1950s</p>
+                    <h3>The New Look</h3>
+                    <p>Christian Dior's 1947 collection brought back nipped waists and full skirts, and set the shape of post-war glamour.</p>
+                </article>
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">1960s</p>
+                    <h3>Youth takes over</h3>
+                    <p>Mini skirts, shift dresses and bold geometric prints put young people, not couture houses, at the centre of fashion.</p>
+                </article>
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">1970s</p>
+                    <h3>Free spirit</h3>
+                    <p>Bell-bottoms, bohemian prints, platform shoes and a lot of denim, shaped by music and a taste for freedom.</p>
+                </article>
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">1980s</p>
+                    <h3>Power dressing</h3>
+                    <p>Padded shoulders, saturated colour and big accessories. Clothes were meant to look like ambition.</p>
+                </article>
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">1990s</p>
+                    <h3>Less is more</h3>
+                    <p>Minimal slip dresses, clean tailoring and worn-in flannel pushed back against the excess of the decade before.</p>
+                </article>
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">2000s</p>
+                    <h3>Logos and low rise</h3>
+                    <p>Low-rise jeans, denim on denim, tiny bags and visible logos. Brands became part of the outfit.</p>
+                </article>
+                <article class="hp-tag">
+                    <p class="hp-tag-decade">Now</p>
+                    <h3>Your way</h3>
+                    <p>Comfort, secondhand finds, relaxed tailoring and heritage prints, mixed freely across eras and cultures.</p>
+                </article>
+            </div>
+        </section>
+
+        <div class="hp-band">
+            <section class="feature" id="african-glance">
+                <img src="images/pexels-abubakar-mamman-2148132108-36707408.jpg" alt="Person wearing African attire">
+                <div class="feature-text">
+                    <p>African attire is a beautiful expression of the continent's rich cultural heritage, identity, and traditions. It comes in different styles, colours, patterns, and designs, with each community having its own unique way of dressing.</p>
+                    <p>In many African communities, certain outfits are worn during weddings, ceremonies, festivals, and other important cultural celebrations, making clothing an important part of these occasions.</p>
+                    <p>Today, African attire has evolved and blended with modern fashion while still maintaining its traditional beauty.</p>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ===== Mood board ===== -->
+        <section class="hp-band hp-board-band" id="moodboard" aria-labelledby="board-title">
+            <h2 id="board-title">Build a mood board</h2>
+            <p class="hp-lede">Pin the looks you like, drag them around and shuffle until the board feels right. Your board is saved on this device.</p>
+
+            <div class="hp-board-grid">
+                <div class="hp-tiles" id="board-tiles" role="group" aria-label="Photos to pin"></div>
+
+                <div class="hp-board-wrap">
+                    <div class="hp-board" id="board" aria-label="Your mood board"></div>
+                    <div class="hp-board-bar">
+                        <p id="board-count" aria-live="polite">Nothing pinned yet.</p>
+                        <div class="hp-board-actions">
+                            <button type="button" class="hp-btn hp-btn--ghost" id="board-shuffle">Shuffle layout</button>
+                            <button type="button" class="hp-btn hp-btn--ghost" id="board-clear">Clear board</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Glossary ===== -->
+        <section class="hp-band hp-band--chalk2 hp-gloss" id="glossary" aria-labelledby="gloss-title">
+            <div class="hp-gloss-grid">
+                <div class="hp-gloss-intro">
+                    <h2 id="gloss-title">Words worth knowing</h2>
+                    <p class="hp-lede">The vocabulary stylists use, in plain language. Open one at a time.</p>
+                </div>
+
+                <div class="hp-gloss-list">
+                    <details id="gl-silhouette" name="gloss" open>
+                        <summary>Silhouette</summary>
+                        <p>The overall outline of an outfit: fitted on top and wide below, or long and narrow from shoulder to hem. People read the silhouette first, before colour or detail.</p>
+                    </details>
+                    <details id="gl-proportion" name="gloss">
+                        <summary>Proportion</summary>
+                        <p>How the parts of an outfit compare in size. A cropped jacket with high-waisted trousers, or a roomy shirt with a slim skirt. Pair something loose with something fitted and the look feels planned.</p>
+                    </details>
+                    <details id="gl-colour-blocking" name="gloss">
+                        <summary>Colour blocking</summary>
+                        <p>Wearing large areas of solid colour side by side. Colours opposite each other on the wheel give the strongest contrast, and neighbouring colours feel calmer. Try both in the outfit lab above.</p>
+                    </details>
+                    <details id="gl-texture" name="gloss">
+                        <summary>Texture</summary>
+                        <p>How a fabric looks and feels: corduroy, suede, silk, linen. In an outfit with few colours, mixing textures adds the depth that colour would normally give.</p>
+                    </details>
+                    <details id="gl-contrast" name="gloss">
+                        <summary>Contrast</summary>
+                        <p>Differences in light and dark, colour, pattern or fabric. A little keeps an outfit from looking flat. Too much and nothing stands out.</p>
+                    </details>
+                    <details id="gl-layering" name="gloss">
+                        <summary>Layering</summary>
+                        <p>Wearing pieces over each other so each one still shows: a shirt under a blazer, a vest over a dress. Vary the lengths and thickness so every layer stays visible.</p>
+                    </details>
+                    <details id="gl-tailoring" name="gloss">
+                        <summary>Tailoring</summary>
+                        <p>Clothes cut and fitted to the body, with structured shoulders, defined waists and clean hems. Tailored pieces can be formal or relaxed. The fit does the work.</p>
+                    </details>
+                    <details id="gl-capsule" name="gloss">
+                        <summary>Capsule wardrobe</summary>
+                        <p>A small set of pieces that all work together, built around one palette and a few good fabrics, so a handful of items makes many outfits.</p>
+                    </details>
+                    <details id="gl-accessorising" name="gloss">
+                        <summary>Accessorising</summary>
+                        <p>Jewellery, bags, belts, scarves and shoes. One strong accessory usually does more than five small ones.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Quiz ===== -->
+        <section class="hp-band hp-band--accent hp-quiz" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title">Which mood is yours?</h2>
+            <p class="hp-lede">Three questions, no wrong answers.</p>
+            <div class="hp-quiz-box" id="quiz-box" aria-live="polite"></div>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section class="hp-band hp-band--indigo hp-about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About Chrysanthemums</h2>
+            <p class="hp-lede">Chrysanthemums is a place to explore fashion as self-expression: how colour, texture and shape come together, and how anyone can make them their own.</p>
+            <div class="hp-about-grid">
+                <div>
+                    <h3>Express</h3>
+                    <p>Clothes are one of the quickest ways to say who you are. Start with what feels like you.</p>
+                </div>
+                <div>
+                    <h3>Experiment</h3>
+                    <p>Mix proportions, borrow a palette, break a rule. Every outfit is a draft you can change.</p>
+                </div>
+                <div>
+                    <h3>Keep what lasts</h3>
+                    <p>Trends pass. Fit, fabric and confidence are what you keep wearing.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <p>&copy; 2026 Chrysanthemums. All rights reserved.</p>
+    </footer>
+
+    <button type="button" class="hp-top" aria-label="Back to top">&uarr;</button>
+
+    <script src="carousel.js"></script>
+    <script src="home-plus.js"></script>
+</body>
+</html>
