@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lookbook | Chrysanthemums</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fashion.css">
+    <link rel="stylesheet" href="home-plus.css">
+    <link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h3 class="brand">Chrysanthemums</h3>
+        <nav class="nav-links" aria-label="Main navigation">
+            <ul>
+                <li><a href="fashion.html#home">Home Page</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Studio.html">Studio</a></li>
+                <li><a href="Lookbook.html" aria-current="page">Lookbook</a></li>
+                <li><a href="play.html">Play</a></li>
+                <li><a href="fashion.html#about">About Page</a></li>
+                <li><a href="fashion.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button type="button">Sign Up</button>
+            <button type="button">Log In</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hp-band hp-band--indigo pg-hero">
+            <h1>Lookbook</h1>
+            <p class="hp-lede">Your saved looks and your own inspiration photos, in one place. Everything stays on this device.</p>
+            <div class="pg-hero-actions">
+                <a class="hp-btn" style="--hp-fg:#eef1ff;--hp-bg:#1a2570" href="Studio.html">Build a new look</a>
+            </div>
+        </section>
+
+        <section class="hp-band lb-band" aria-label="Your lookbook">
+            <div class="lb-tabs" role="tablist" aria-label="Lookbook sections">
+                <button type="button" role="tab" id="lb-tab-looks" data-tab="looks" aria-selected="true">My looks <span id="lb-n-looks">0</span></button>
+                <button type="button" role="tab" id="lb-tab-inspo" data-tab="inspo" aria-selected="false">Inspiration <span id="lb-n-inspo">0</span></button>
+            </div>
+
+            <div id="lb-looks" role="tabpanel" aria-labelledby="lb-tab-looks">
+                <div class="lb-grid" id="lb-looks-grid"></div>
+            </div>
+
+            <div id="lb-inspo" role="tabpanel" aria-labelledby="lb-tab-inspo" hidden>
+                <label class="st-drop lb-drop" id="lb-drop">
+                    <input type="file" accept="image/*" multiple id="lb-file" class="sr-only">
+                    <strong>Add inspiration photos</strong>
+                    <span>Outfits you love, fabrics, colours, street style. Choose files or drop them here.</span>
+                </label>
+                <div class="lb-filter" id="lb-filter" role="group" aria-label="Filter by tag"></div>
+                <div class="lb-grid" id="lb-inspo-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="lb-view" class="st-dlg st-dlg--wide" aria-label="Photo">
+        <img id="lb-view-img" alt="">
+        <div class="st-row"><button type="button" class="hp-btn hp-btn--ghost" id="lb-view-close">Close</button></div>
+    </dialog>
+
+    <footer class="footer" id="contact">
+        <p>&copy; 2026 Chrysanthemums. All rights reserved.</p>
+    </footer>
+
+    <script src="hp-common.js"></script>
+    <script src="lookbook.js"></script>
+</body>
+</html>

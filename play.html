@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play | Chrysanthemums</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fashion.css">
+    <link rel="stylesheet" href="home-plus.css">
+    <link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h3 class="brand">Chrysanthemums</h3>
+        <nav class="nav-links" aria-label="Main navigation">
+            <ul>
+                <li><a href="fashion.html#home">Home Page</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Studio.html">Studio</a></li>
+                <li><a href="Lookbook.html">Lookbook</a></li>
+                <li><a href="play.html" aria-current="page">Play</a></li>
+                <li><a href="fashion.html#about">About Page</a></li>
+                <li><a href="fashion.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button type="button">Sign Up</button>
+            <button type="button">Log In</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hp-band hp-band--indigo pg-hero">
+            <h1>Play</h1>
+            <p class="hp-lede">Three quick games about colour, fabric and fashion history. Spin for a styling challenge, guess the decade, or match the fabrics.</p>
+        </section>
+
+        <!-- ===== Roulette ===== -->
+        <section class="hp-band" id="roulette" aria-labelledby="roulette-title">
+            <h2 id="roulette-title">Style roulette</h2>
+            <p class="hp-lede">Spin the wheel for a challenge and a palette, then take both to the studio.</p>
+            <div class="pl-roulette">
+                <div class="pl-wheel-wrap">
+                    <div class="pl-pointer" aria-hidden="true"></div>
+                    <svg class="pl-wheel" id="pl-wheel" viewBox="-110 -110 220 220" role="img" aria-label="Wheel with eight styling challenges"></svg>
+                </div>
+                <div class="pl-result" id="pl-result" aria-live="polite">
+                    <p class="pl-result-hint">Press <strong>Spin</strong> to get your challenge.</p>
+                </div>
+            </div>
+            <button type="button" class="hp-btn" id="pl-spin">Spin</button>
+        </section>
+
+        <!-- ===== Decade quiz ===== -->
+        <section class="hp-band hp-band--chalk2" id="decade-quiz" aria-labelledby="dq-title">
+            <h2 id="dq-title">Guess the decade</h2>
+            <p class="hp-lede">Seven descriptions, seven decades. Which one fits?</p>
+            <div class="pl-quiz" id="dq-box" aria-live="polite"></div>
+        </section>
+
+        <!-- ===== Memory ===== -->
+        <section class="hp-band hp-band--indigo" id="memory" aria-labelledby="mm-title">
+            <h2 id="mm-title">Fabric match</h2>
+            <p class="hp-lede">Turn over two cards at a time and find the matching fabrics in as few moves as you can.</p>
+            <div class="pl-memory" id="mm-grid" role="group" aria-label="Fabric cards"></div>
+            <div class="pl-memory-bar">
+                <p id="mm-status" aria-live="polite">Moves: 0</p>
+                <button type="button" class="hp-btn hp-btn--ghost" id="mm-new">New game</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <p>&copy; 2026 Chrysanthemums. All rights reserved.</p>
+    </footer>
+
+    <script src="hp-common.js"></script>
+    <script src="closet-data.js"></script>
+    <script src="play.js"></script>
+</body>
+</html>

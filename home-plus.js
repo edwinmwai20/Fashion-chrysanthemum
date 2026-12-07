@@ -479,11 +479,28 @@
     if (board && tilesBox) {
         let pins = [];            // [{i, l, t, r}]  l/t are percentages of the board
         let zTop = 10;
+        let uploads = [];         // photos the visitor added (shared with the lookbook)
 
-        tilesBox.innerHTML = BOARD_PHOTOS.map(([f, alt], i) =>
-            `<button type="button" class="hp-tile" data-i="${i}" aria-pressed="false" title="Pin or unpin this photo">
-                <img src="images/${f}" alt="${alt}" loading="lazy">
-            </button>`).join('');
+        // a pin key is 'b:<n>' for a site photo and 'u:<id>' for the visitor's own
+        const info = key => {
+            if (typeof key === 'string' && key.startsWith('u:')) {
+                const u = uploads.find(x => 'u:' + x.id === key);
+                return u ? [u.src, u.caption || u.name || 'Your photo'] : null;
+            }
+            const b = BOARD_PHOTOS[+String(key).slice(2)];
+            return b ? ['images/' + b[0], b[1]] : null;
+        };
+        const drawTiles = () => {
+            tilesBox.innerHTML = uploads.map(u =>
+                `<button type="button" class="hp-tile hp-tile--own" data-i="u:${u.id}" aria-pressed="false" title="Pin or unpin your photo">
+                    <img src="${u.src}" alt="${HP.esc(u.caption || u.name || 'Your photo')}">
+                </button>`).join('') +
+                BOARD_PHOTOS.map(([f, alt], i) =>
+                `<button type="button" class="hp-tile" data-i="b:${i}" aria-pressed="false" title="Pin or unpin this photo">
+                    <img src="images/${f}" alt="${alt}" loading="lazy">
+                </button>`).join('');
+        };
+        drawTiles();
 
         const save = () => store.set('hp-board', JSON.stringify(pins));
         const rnd = (a, b) => a + Math.random() * (b - a);
@@ -504,7 +521,9 @@
         const render = () => {
             board.innerHTML = '';
             pins.forEach(p => {
-                const [f, alt] = BOARD_PHOTOS[p.i];
+                const inf = info(p.i);
+                if (!inf) return;   // own photo still loading
+                const [src, alt] = inf;
                 const el = document.createElement('figure');
                 el.className = 'hp-pin';
                 el.tabIndex = 0;
@@ -514,21 +533,21 @@
                 el.style.top = p.t + '%';
                 el.style.setProperty('--rot', p.r + 'deg');
                 el.style.zIndex = p.z || 1;
-                el.innerHTML = `<img src="images/${f}" alt=""><button type="button" class="hp-pin-x" aria-label="Remove this photo">&times;</button>`;
+                el.innerHTML = `<img src="${src}" alt=""><button type="button" class="hp-pin-x" aria-label="Remove this photo">&times;</button>`;
                 board.appendChild(el);
             });
             // keep every pin inside the board (the board changes size between screens)
             $$('.hp-pin', board).forEach(el => {
-                const p = pins.find(q => q.i === +el.dataset.i);
+                const p = pins.find(q => q.i === el.dataset.i);
                 if (!p) return;
                 const { maxL, maxT } = limits(el);
                 p.l = Math.min(p.l, maxL); p.t = Math.min(p.t, maxT);
                 el.style.left = p.l + '%'; el.style.top = p.t + '%';
             });
             board.toggleAttribute('data-empty', pins.length === 0);
-            $$('.hp-tile', tilesBox).forEach(t => t.setAttribute('aria-pressed', pins.some(p => p.i === +t.dataset.i) ? 'true' : 'false'));
+            $$('.hp-tile', tilesBox).forEach(t => t.setAttribute('aria-pressed', pins.some(p => p.i === t.dataset.i) ? 'true' : 'false'));
             $('#board-count').textContent = pins.length
-                ? `${pins.length} of ${MAX_PINS} photos pinned.`
+                ? `${pins.filter(p => info(p.i)).length} of ${MAX_PINS} photos pinned.`
                 : 'Nothing pinned yet.';
         };
 
@@ -542,7 +561,7 @@
 
         tilesBox.addEventListener('click', e => {
             const t = e.target.closest('.hp-tile');
-            if (t) toggle(+t.dataset.i);
+            if (t) toggle(t.dataset.i);
         });
 
         // drag
@@ -550,7 +569,7 @@
         board.addEventListener('pointerdown', e => {
             const x = e.target.closest('.hp-pin-x');
             const el = e.target.closest('.hp-pin');
-            if (x && el) { toggle(+el.dataset.i); return; }
+            if (x && el) { toggle(el.dataset.i); return; }
             if (!el) return;
             const br = board.getBoundingClientRect();
             const er = el.getBoundingClientRect();
@@ -558,7 +577,7 @@
             el.setPointerCapture(e.pointerId);
             el.classList.add('is-drag');
             el.style.zIndex = ++zTop;
-            const p = pins.find(q => q.i === +el.dataset.i);
+            const p = pins.find(q => q.i === el.dataset.i);
             if (p) p.z = zTop;
         });
         board.addEventListener('pointermove', e => {
@@ -569,7 +588,7 @@
             const t = Math.min(maxT, Math.max(0, ((e.clientY - dy - br.top) / br.height) * 100));
             el.style.left = l + '%';
             el.style.top = t + '%';
-            const p = pins.find(q => q.i === +el.dataset.i);
+            const p = pins.find(q => q.i === el.dataset.i);
             if (p) { p.l = l; p.t = t; }
         });
         const endDrag = () => { if (drag) { drag.el.classList.remove('is-drag'); drag = null; save(); } };
@@ -580,7 +599,7 @@
         board.addEventListener('keydown', e => {
             const el = e.target.closest('.hp-pin');
             if (!el) return;
-            const p = pins.find(q => q.i === +el.dataset.i);
+            const p = pins.find(q => q.i === el.dataset.i);
             if (!p) return;
             const { maxL, maxT } = limits(el);
             const step = e.shiftKey ? 6 : 2;
@@ -604,12 +623,39 @@
         try {
             const saved = JSON.parse(store.get('hp-board') || '[]');
             if (Array.isArray(saved)) {
-                pins = saved.filter(p => p && Number.isInteger(p.i) && BOARD_PHOTOS[p.i]).slice(0, MAX_PINS)
+                pins = saved.map(p => p && (Number.isInteger(p.i) ? { ...p, i: 'b:' + p.i } : p))
+                    .filter(p => p && typeof p.i === 'string' && (p.i.startsWith('u:') || info(p.i))).slice(0, MAX_PINS)
                     .map(p => ({ i: p.i, l: +p.l || 0, t: +p.t || 0, r: +p.r || 0, z: +p.z || 1 }));
                 zTop = Math.max(10, ...pins.map(p => p.z));
             }
         } catch (err) { pins = []; }
         render();
+
+        // add your own photos
+        const loadUploads = async () => {
+            if (!window.HP || !HP.store) return;
+            try { uploads = (await HP.store.all('inspo')).sort((a, b) => b.t - a.t).slice(0, 24); } catch (e) { uploads = []; }
+            pins = pins.filter(p => !p.i.startsWith('u:') || info(p.i));
+            drawTiles(); render();
+        };
+        const fileIn = $('#board-file');
+        if (fileIn && window.HP && HP.store) {
+            fileIn.addEventListener('change', async () => {
+                const files = Array.from(fileIn.files || []).filter(f => /^image\//.test(f.type));
+                let n = 0;
+                for (const f of files) {
+                    try {
+                        const { src, w, h } = await HP.fileToImage(f, 800);
+                        const rec = { id: HP.uid(), name: f.name.replace(/\.[^.]+$/, ''), caption: '', tags: [], src, w, h, t: Date.now() };
+                        try { await HP.store.put('inspo', rec); } catch (e) { say('Out of storage on this device. The photo will not be kept.'); }
+                        uploads.unshift(rec); n++;
+                    } catch (e) { say("Couldn't read " + f.name); }
+                }
+                fileIn.value = '';
+                if (n) { drawTiles(); render(); say(n === 1 ? 'Photo added. Tap it to pin it.' : n + ' photos added. Tap them to pin.'); }
+            });
+            loadUploads();
+        } else if (fileIn) { fileIn.closest('.hp-board-add').hidden = true; }
     }
 
     /* =====================================================================

@@ -23,7 +23,10 @@
         <nav class="nav-links" aria-label="Main navigation">
             <ul>
                 <li><a href="#home">Home Page</a></li>
-                <li><a href="/fashion/Products.html">Products</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Studio.html">Studio</a></li>
+                <li><a href="Lookbook.html">Lookbook</a></li>
+                <li><a href="play.html">Play</a></li>
                 <li><a href="#about">About Page</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -295,10 +298,26 @@
         </div>
 
 
+        <!-- ===== New pages ===== -->
+        <section class="hp-band hp-band--indigo hp-promo" id="more" aria-labelledby="promo-title">
+            <h2 id="promo-title">Make it yours</h2>
+            <p class="hp-lede">Three new corners of the site to play in. Everything you make is saved on your device.</p>
+            <div class="hp-promo-grid">
+                <a class="hp-promo-card" href="Studio.html"><strong>Style studio</strong><span>Dress a mannequin or your own photo. Change colours and fabrics, then save the look.</span></a>
+                <a class="hp-promo-card" href="Lookbook.html"><strong>Lookbook</strong><span>Your saved outfits and the photos that inspire you, with tags.</span></a>
+                <a class="hp-promo-card" href="play.html"><strong>Play</strong><span>Style roulette, guess the decade and a fabric memory game.</span></a>
+            </div>
+        </section>
+
         <!-- ===== Mood board ===== -->
         <section class="hp-band hp-board-band" id="moodboard" aria-labelledby="board-title">
             <h2 id="board-title">Build a mood board</h2>
             <p class="hp-lede">Pin the looks you like, drag them around and shuffle until the board feels right. Your board is saved on this device.</p>
+
+            <div class="hp-board-add">
+                <label class="hp-btn hp-btn--ghost hp-file">Add your own photos<input type="file" id="board-file" accept="image/*" multiple></label>
+                <span>Photos you add stay on this device and also appear in your <a href="Lookbook.html#inspiration">lookbook</a>.</span>
+            </div>
 
             <div class="hp-board-grid">
                 <div class="hp-tiles" id="board-tiles" role="group" aria-label="Photos to pin"></div>
@@ -400,6 +419,7 @@
     <button type="button" class="hp-top" aria-label="Back to top">&uarr;</button>
 
     <script src="carousel.js"></script>
+    <script src="hp-common.js"></script>
     <script src="home-plus.js"></script>
 </body>
 </html>

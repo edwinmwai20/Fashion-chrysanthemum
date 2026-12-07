@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Studio | Chrysanthemums</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fashion.css">
+    <link rel="stylesheet" href="home-plus.css">
+    <link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h3 class="brand">Chrysanthemums</h3>
+        <nav class="nav-links" aria-label="Main navigation">
+            <ul>
+                <li><a href="fashion.html#home">Home Page</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Studio.html" aria-current="page">Studio</a></li>
+                <li><a href="Lookbook.html">Lookbook</a></li>
+                <li><a href="play.html">Play</a></li>
+                <li><a href="fashion.html#about">About Page</a></li>
+                <li><a href="fashion.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button type="button">Sign Up</button>
+            <button type="button">Log In</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hp-band hp-band--indigo pg-hero">
+            <h1>Style studio</h1>
+            <p class="hp-lede">Dress the mannequin, or dress yourself. Add pieces from the closet or from your own photos, then drag, turn and resize them, change colours and fabrics, and save the look to your lookbook.</p>
+        </section>
+
+        <section class="hp-band st-band" aria-label="Style studio">
+            <div class="st-challenge">
+                <span>Challenge:</span>
+                <strong id="st-challenge-text"></strong>
+                <button type="button" class="hp-btn hp-btn--ghost" id="st-challenge-new">Another challenge</button>
+            </div>
+
+            <div class="st-app">
+                <!-- ===== Closet ===== -->
+                <aside class="st-panel st-closet" aria-label="Closet">
+                    <div class="st-tabs" id="st-tabs" role="tablist" aria-label="Closet sections"></div>
+                    <div class="st-closet-body" id="st-closet-body" role="tabpanel"></div>
+                </aside>
+
+                <!-- ===== Stage ===== -->
+                <div class="st-center">
+                    <div class="st-toolbar" role="toolbar" aria-label="Studio tools">
+                        <button type="button" class="st-btn" id="st-undo" disabled>Undo</button>
+                        <button type="button" class="st-btn" id="st-redo" disabled>Redo</button>
+                        <button type="button" class="st-btn" id="st-surprise">Surprise me</button>
+                        <label class="st-select">
+                            <span class="sr-only">Dress in a mood</span>
+                            <select id="st-mood" aria-label="Dress in a mood">
+                                <option value="">Dress in a mood</option>
+                            </select>
+                        </label>
+                        <button type="button" class="st-btn" id="st-clear">Clear</button>
+                    </div>
+
+                    <div class="st-stage-wrap" id="st-wrap">
+                        <div class="st-world" id="st-world" tabindex="0"
+                             aria-label="Outfit canvas. Select a piece, then use arrow keys to move it, plus and minus to resize, and Delete to remove it."></div>
+                        <p class="st-hint" id="st-hint">Pick pieces from the closet, or drop a photo here.</p>
+                    </div>
+
+                    <div class="st-toolbar st-toolbar--low">
+                        <fieldset class="st-seg" aria-label="What goes under the clothes">
+                            <legend class="sr-only">Base</legend>
+                            <button type="button" data-base="mannequin" aria-pressed="true">Mannequin</button>
+                            <button type="button" data-base="photo" aria-pressed="false">My model photo</button>
+                            <button type="button" data-base="none" aria-pressed="false">Nothing</button>
+                        </fieldset>
+                        <div class="st-bgs" id="st-bgs" role="group" aria-label="Backdrop colour"></div>
+                    </div>
+
+                    <div class="st-toolbar st-toolbar--low">
+                        <button type="button" class="hp-btn" id="st-save">Save to lookbook</button>
+                        <button type="button" class="hp-btn hp-btn--ghost" id="st-download">Download picture</button>
+                        <a class="hp-btn hp-btn--ghost st-link" href="Lookbook.html">Open lookbook</a>
+                    </div>
+                </div>
+
+                <!-- ===== Inspector ===== -->
+                <aside class="st-panel st-inspector is-empty" id="st-inspector" aria-label="Selected piece">
+                    <h2 class="st-insp-title" id="in-title">Selected piece</h2>
+                    <p class="st-insp-empty">Select a piece on the stage to change its colours, fabric, size and position.</p>
+
+                    <div class="st-insp-body">
+                        <div class="st-field st-svg-only">
+                            <span class="st-label">Colours</span>
+                            <div class="st-colours">
+                                <label><input type="color" id="in-c1" aria-label="Main colour"><span>Main</span></label>
+                                <label><input type="color" id="in-c2" aria-label="Trim colour"><span>Trim</span></label>
+                            </div>
+                        </div>
+
+                        <div class="st-field st-svg-only">
+                            <span class="st-label">Fabric</span>
+                            <div class="st-pats" id="in-pats" role="group" aria-label="Fabric pattern"></div>
+                            <label class="st-range" id="in-ps-wrap"><span>Pattern size</span><input type="range" id="in-ps" min="0.4" max="2.4" step="0.05"></label>
+                        </div>
+
+                        <div class="st-field">
+                            <label class="st-range"><span>Size</span><input type="range" id="in-size" min="20" max="560" step="1"></label>
+                            <label class="st-range"><span>Turn</span><input type="range" id="in-rot" min="-180" max="180" step="1"></label>
+                        </div>
+
+                        <div class="st-field">
+                            <span class="st-label">Arrange</span>
+                            <div class="st-row">
+                                <button type="button" class="st-btn" id="in-front">To front</button>
+                                <button type="button" class="st-btn" id="in-fwd">Forward</button>
+                                <button type="button" class="st-btn" id="in-bwd">Backward</button>
+                                <button type="button" class="st-btn" id="in-back">To back</button>
+                                <button type="button" class="st-btn" id="in-flip">Flip</button>
+                            </div>
+                        </div>
+
+                        <div class="st-field">
+                            <div class="st-row">
+                                <button type="button" class="st-btn" id="in-dup">Duplicate</button>
+                                <button type="button" class="st-btn st-btn--danger" id="in-del">Remove</button>
+                                <button type="button" class="st-btn st-img-only" id="in-cut">Cut out background</button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- save dialog -->
+    <dialog id="st-save-dlg" class="st-dlg" aria-labelledby="st-save-title">
+        <form method="dialog" id="st-save-form">
+            <h2 id="st-save-title">Save this look</h2>
+            <label class="st-label" for="st-save-name">Name</label>
+            <input type="text" id="st-save-name" maxlength="50" placeholder="Sunday brunch">
+            <div class="st-row">
+                <button type="submit" class="hp-btn" value="save">Save</button>
+                <button type="submit" class="hp-btn hp-btn--ghost" value="cancel" formnovalidate>Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- cut-out dialog -->
+    <dialog id="st-cut-dlg" class="st-dlg st-dlg--wide" aria-labelledby="st-cut-title">
+        <h2 id="st-cut-title">Cut out the background</h2>
+        <p>Works best on a photo with a plain backdrop. Click the picture to choose which colour to remove, then adjust the strength.</p>
+        <div class="st-cut-view"><canvas id="st-cut-canvas" aria-label="Preview of the cut-out picture"></canvas></div>
+        <label class="st-range"><span>Strength</span><input type="range" id="st-cut-tol" min="8" max="90" value="38"></label>
+        <div class="st-row">
+            <button type="button" class="hp-btn" id="st-cut-use">Use cut-out</button>
+            <button type="button" class="hp-btn hp-btn--ghost" id="st-cut-auto">Reset colour</button>
+            <button type="button" class="hp-btn hp-btn--ghost" id="st-cut-cancel">Cancel</button>
+        </div>
+    </dialog>
+
+    <footer class="footer" id="contact">
+        <p>&copy; 2026 Chrysanthemums. All rights reserved.</p>
+    </footer>
+
+    <script src="hp-common.js"></script>
+    <script src="closet-data.js"></script>
+    <script src="studio.js"></script>
+</body>
+</html>
