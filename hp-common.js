@@ -167,3 +167,21 @@
         return c;
     };
 })();
+
+/* Phone menu: the Menu button opens and closes the main navigation. */
+(() => {
+    'use strict';
+    const start = () => {
+        const btn = document.querySelector('.nav-toggle');
+        const nav = document.getElementById('site-nav');
+        if (!btn || !nav) return;
+        const set = open => {
+            nav.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+        nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

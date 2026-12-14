@@ -1,0 +1,59 @@
+/* Phone and touch improvements. Load after fashion.css, home-plus.css and pages.css. */
+
+/* ----- menu button: hidden on wide screens ----- */
+.nav-toggle { display: none; }
+
+@media (max-width: 900px) {
+    .navbar { flex-wrap: wrap; align-items: center; gap: .5rem .8rem; position: relative; }
+    .navbar .brand { margin-right: auto; }
+    .navbar .nav-toggle {
+        display: inline-flex; align-items: center; gap: .5em;
+        min-height: 44px; padding: 0 1em;
+        font: 700 1rem/1 inherit; font-family: inherit;
+        color: #fff; background: transparent; border: 1.5px solid currentColor; cursor: pointer;
+        order: 2;
+    }
+    .navbar .nav-toggle:focus-visible { outline: 3px solid var(--hp-accent, #ffb81c); outline-offset: 2px; }
+    .navbar .nav-toggle-bars, .navbar .nav-toggle-bars::before, .navbar .nav-toggle-bars::after {
+        display: block; width: 18px; height: 2px; background: currentColor; content: ""; position: relative;
+    }
+    .navbar .nav-toggle-bars::before { position: absolute; top: -6px; }
+    .navbar .nav-toggle-bars::after { position: absolute; top: 6px; }
+    .navbar .auth-buttons { order: 3; }
+    .navbar .nav-links {
+        order: 4; flex: 1 0 100%; width: 100%;
+        display: none;
+    }
+    .navbar .nav-links.is-open { display: block; }
+    .navbar .nav-links ul {
+        display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none;
+    }
+    .navbar .nav-links li { margin: 0; border-top: 1px solid rgb(255 255 255 / .2); }
+    .navbar .nav-links a { display: flex; align-items: center; box-sizing: border-box; padding: 0 .2em; min-height: 48px; }
+}
+
+@media (max-width: 480px) {
+    .navbar { padding-inline: 1rem; }
+    .navbar .auth-buttons { display: flex; gap: .4rem; }
+    .navbar .auth-buttons button { min-height: 44px; padding-inline: .8em; }
+}
+
+/* ----- touch: bigger tap targets ----- */
+@media (pointer: coarse) {
+    main button, main .hp-btn, main select, main summary, main .hp-file, .st-tabs button, .st-dlg button { box-sizing: border-box; }
+    main button, main .hp-btn, main select, main summary, main .hp-file,
+    .st-dlg button, .st-dlg .hp-btn { min-height: 44px; }
+    .st-tabs button { min-height: 44px; }
+    .hp-tile, .st-th { min-height: 48px; }
+
+    /* the little × on a pinned photo keeps its look but gets a 44px target */
+    .hp-pin-x::after { content: ""; position: absolute; inset: -9px; }
+    /* studio handles for turning and resizing */
+    .st-h::after { content: ""; position: absolute; inset: calc(-12px * var(--inv, 1)); }
+
+    input[type="range"] { min-height: 32px; }
+    input[type="color"] { min-width: 44px; min-height: 44px; }
+}
+
+/* never let the page scroll sideways because of media */
+img, svg, canvas { max-width: 100%; }
