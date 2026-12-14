@@ -1,41 +1,39 @@
 /* Phone and touch improvements. Load after fashion.css, home-plus.css and pages.css. */
 
-/* ----- menu button: hidden on wide screens ----- */
+/* ----- phone menu -----
+   This never changes the navbar's own position, size or background, so a sticky or fixed
+   navbar keeps behaving the way fashion.css makes it behave. Only the link list moves into a
+   dropdown panel under the bar. */
 .nav-toggle { display: none; }
 
 @media (max-width: 900px) {
-    .navbar { flex-wrap: wrap; align-items: center; gap: .5rem .8rem; position: relative; }
-    .navbar .brand { margin-right: auto; }
     .navbar .nav-toggle {
-        display: inline-flex; align-items: center; gap: .5em;
-        min-height: 44px; padding: 0 1em;
-        font: 700 1rem/1 inherit; font-family: inherit;
-        color: #fff; background: transparent; border: 1.5px solid currentColor; cursor: pointer;
-        order: 2;
+        display: inline-flex; align-items: center; gap: .55em;
+        min-height: 44px; padding: 0 .9em; margin-left: auto;
+        font: 700 1rem/1 sans-serif; font-family: inherit;
+        color: inherit; background: transparent; border: 1.5px solid currentColor; border-radius: 0; cursor: pointer;
     }
     .navbar .nav-toggle:focus-visible { outline: 3px solid var(--hp-accent, #ffb81c); outline-offset: 2px; }
-    .navbar .nav-toggle-bars, .navbar .nav-toggle-bars::before, .navbar .nav-toggle-bars::after {
+    .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
         display: block; width: 18px; height: 2px; background: currentColor; content: ""; position: relative;
     }
-    .navbar .nav-toggle-bars::before { position: absolute; top: -6px; }
-    .navbar .nav-toggle-bars::after { position: absolute; top: 6px; }
-    .navbar .auth-buttons { order: 3; }
+    .nav-toggle-bars::before { position: absolute; top: -6px; left: 0; }
+    .nav-toggle-bars::after { position: absolute; top: 6px; left: 0; }
+
     .navbar .nav-links {
-        order: 4; flex: 1 0 100%; width: 100%;
         display: none;
+        position: absolute; left: 0; right: 0; top: 100%;
+        z-index: 1000; width: auto; margin: 0; padding: 0 1rem .6rem;
+        max-height: calc(100vh - 80px); overflow-y: auto;
+        color: inherit;
+        background: var(--nav-bg, #1a2570);
+        box-shadow: 0 10px 24px rgb(0 0 0 / .25);
     }
     .navbar .nav-links.is-open { display: block; }
-    .navbar .nav-links ul {
-        display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none;
-    }
-    .navbar .nav-links li { margin: 0; border-top: 1px solid rgb(255 255 255 / .2); }
-    .navbar .nav-links a { display: flex; align-items: center; box-sizing: border-box; padding: 0 .2em; min-height: 48px; }
-}
-
-@media (max-width: 480px) {
-    .navbar { padding-inline: 1rem; }
-    .navbar .auth-buttons { display: flex; gap: .4rem; }
-    .navbar .auth-buttons button { min-height: 44px; padding-inline: .8em; }
+    .navbar .nav-links ul { display: block; margin: 0; padding: 0; list-style: none; }
+    .navbar .nav-links li { display: block; margin: 0; border-top: 1px solid rgb(255 255 255 / .22); }
+    .navbar .nav-links li:first-child { border-top: 0; }
+    .navbar .nav-links a { display: flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 0 .2em; }
 }
 
 /* ----- touch: bigger tap targets ----- */
@@ -51,9 +49,17 @@
     /* studio handles for turning and resizing */
     .st-h::after { content: ""; position: absolute; inset: calc(-12px * var(--inv, 1)); }
 
+    .st-bgsw { width: 40px; height: 40px; }
     input[type="range"] { min-height: 32px; }
     input[type="color"] { min-width: 44px; min-height: 44px; }
 }
 
 /* never let the page scroll sideways because of media */
 img, svg, canvas { max-width: 100%; }
+
+/* ----- long headings must never be wider than the screen ----- */
+.hp-band h1, .hp-band h2, .hp-band h3, .pg-hero h1 { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+    .hp-band h2 { font-size: clamp(2rem, 10.5vw, 2.8rem); }
+    .pg-hero h1 { font-size: clamp(2.6rem, 14vw, 3.6rem); }
+}

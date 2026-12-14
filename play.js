@@ -35,6 +35,15 @@
                `<text transform="rotate(${mid}) translate(34 0)" dominant-baseline="middle" font-family="Big Shoulders Display, Arial Narrow, Impact, sans-serif" font-weight="800" font-size="11" fill="#0e1438">${esc(s[0])}</text>`;
     }).join('') + '<circle r="9" fill="#0e1438"/></g>';
 
+    // shrink any label that would run past the rim, now and again once the web font has loaded
+    const fitLabels = () => $$('#pl-wheel text').forEach(t => {
+        t.setAttribute('font-size', '11');
+        const len = t.getComputedTextLength();
+        if (len > 62) t.setAttribute('font-size', (11 * 62 / len).toFixed(2));
+    });
+    fitLabels();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLabels);
+
     const spinner = $('#pl-spinner');
     let rot = 0, spinning = false;
     spinner.style.transformOrigin = '0 0';

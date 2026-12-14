@@ -178,7 +178,8 @@
     overflow: hidden;
     border: 2px solid var(--hp-ink);
     background: #fff;
-    touch-action: none;
+    /* the empty stage lets a finger scroll the page; pieces and handles capture their own touches */
+    touch-action: pan-y pinch-zoom;
 }
 .st-stage-wrap.is-over { outline: 4px dashed var(--hp-accent); outline-offset: -8px; }
 .st-world { position: absolute; left: 0; top: 0; width: 600px; height: 800px; transform-origin: 0 0; outline: none; background: #e4eaee; }

@@ -20,7 +20,7 @@
     ];
 
     const state = { bg: '#e4eaee', bgImg: null, base: 'mannequin', baseImg: null, items: [] };
-    let selId = null, photos = [], tab = 'Tops', currentLookId = null;
+    let selId = null, photos = [], tab = 'Tops', currentLookId = null, currentLookName = '';
     const past = [], future = [];
 
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -228,7 +228,12 @@
     let lastKeyCommit = 0;
     const softCommit = () => { const n = Date.now(); if (n - lastKeyCommit > 600) { commit(); } lastKeyCommit = n; };
     const refreshOne = it => { const el = elOf(it); if (el) placeEl(el, it); renderSel(); renderInspector(); };
-    function scaleSel(f) { const it = sel(); if (!it) return; softCommit(); it.w = clamp(it.w * f, 16, 900); it.h = clamp(it.h * f, 16, 1200); refreshOne(it); }
+    function scaleSel(f) {
+        const it = sel(); if (!it) return;
+        // keep the proportions: limit the factor so neither side goes out of range
+        f = clamp(f, Math.max(16 / it.w, 16 / it.h), Math.min(900 / it.w, 1200 / it.h));
+        softCommit(); it.w *= f; it.h *= f; refreshOne(it);
+    }
     function rotateSel(d) { const it = sel(); if (!it) return; softCommit(); it.rot = normDeg(it.rot + d); refreshOne(it); }
     function flipSel() { const it = sel(); if (!it) return; commit(); it.flip *= -1; refreshOne(it); }
     function nudge(dx, dy) { const it = sel(); if (!it) return; softCommit(); it.x = clamp(it.x + dx, 0, W); it.y = clamp(it.y + dy, 0, H); refreshOne(it); }
@@ -610,7 +615,7 @@
     const saveDlg = $('#st-save-dlg'), saveName = $('#st-save-name');
     $('#st-save').addEventListener('click', () => {
         if (!state.items.length) { say('Add something to the stage first.'); return; }
-        saveName.value = '';
+        saveName.value = currentLookId ? currentLookName : '';
         saveDlg.showModal();
         saveName.focus();
     });
@@ -626,7 +631,7 @@
             th.getContext('2d').drawImage(cv, 0, 0, 300, 400);
             const look = { id: currentLookId || uid(), name: name || 'Untitled look', t: Date.now(), thumb: th.toDataURL('image/jpeg', 0.82), png: cv.toDataURL('image/png'), state: snap() };
             await HP.store.put('looks', look);
-            currentLookId = look.id;
+            currentLookId = look.id; currentLookName = look.name;
             say(skipped ? 'Saved, but a picture from the web was left out of the image.' : 'Saved to your lookbook.');
         } catch (e) { say("Couldn't save this look. If it uses a picture from the web, download that picture and add the file instead."); }
     }
@@ -665,7 +670,7 @@
         if (params.get('look')) {
             try {
                 const look = await HP.store.get('looks', params.get('look'));
-                if (look && look.state) { currentLookId = look.id; restore(look.state); past.length = 0; updateUndo(); say('Opened "' + look.name + '". Saving again will update it.'); }
+                if (look && look.state) { currentLookId = look.id; currentLookName = look.name; restore(look.state); past.length = 0; updateUndo(); say('Opened "' + look.name + '". Saving again will update it.'); }
                 else say('That look could not be found on this device.');
             } catch (e) { say('That look could not be opened.'); }
         } else if (params.get('mood') && C.PALETTES[params.get('mood')]) {
